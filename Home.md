@@ -23,7 +23,7 @@ Here is the provisional schedule for the workshop:
 |  | 13.30 - 15.30 | Coding time  | Nguyen Thi Quynh Trang <br /> Vu Thi Ngoc Anh |
 |  | 15.30 - 17.00 | More coding time | Vu Thi Ngoc Anh |
 | Day 4 |  | Self-study and coding time | (support) Vu Thi Ngoc Anh |
-| Day 5 | 9.15 - 11.00  | Microbial diversity, Alpha and Beta Diversity: principles | Dr. Vu Thi Ngoc Bich |
+| Day 5 | 9.15 - 11.00  | Microbial diversity, Alpha and Beta Diversity: principle | Dr. Vu Thi Ngoc Bich |
 |  | 11.00 - 12.00 | Statistical analysis (R) | Dr. Vu Thi Ngoc Bich <br /> Nguyen Thi Quynh Trang <br /> Vu Thi Ngoc Anh |
 |  | 13.30 - 15.30 | Q&As | Dr. Vu Thi Ngoc Bich <br /> Nguyen Thi Quynh Trang <br /> Vu Thi Ngoc Anh |
 
