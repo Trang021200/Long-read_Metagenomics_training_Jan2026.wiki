@@ -17,7 +17,7 @@ Here is the provisional schedule for the workshop:
 | Day 2 | 9.15 - 10.45  | Binning methods: principle and quality metrics | Nguyen Thi Quynh Trang |
 |  | 10.45 - 12.00 | Coding time  | Nguyen Thi Quynh Trang <br /> Vu Thi Ngoc Anh |
 |  | 13.30 - 15.00 | More coding time  | Nguyen Thi Quynh Trang <br /> Vu Thi Ngoc Anh |
-|  | 15.00 - 17.00 | Taxonomic classification: principle <br /> Coding time | Nguyen Thi Quynh Trang <br /> Vu Thi Ngoc Anh |
+|  | 15.00 - 17.00 | Taxonomic classification | Nguyen Thi Quynh Trang <br /> Vu Thi Ngoc Anh |
 | Day 3 | 9.15 - 11.00  | Taxonomy-level and Gene-level abundance | Nguyen Thi Quynh Trang |
 |  | 11.00 - 12.00 | Antimicrobial Resistance Gene (AMR) screening  | Vu Thi Ngoc Anh |
 |  | 13.30 - 15.30 | Coding time  | Nguyen Thi Quynh Trang <br /> Vu Thi Ngoc Anh |
