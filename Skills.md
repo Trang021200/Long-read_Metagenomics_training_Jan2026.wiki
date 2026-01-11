@@ -31,7 +31,7 @@ mamba create -n
 mamba activate 
 ```
 
-###Pip
+### Pip
 
 Software could be written in different programming languages (Perl, C++, Python, R, etc.). Pip is like conda/mamba, but only installs Python packages. 
 
