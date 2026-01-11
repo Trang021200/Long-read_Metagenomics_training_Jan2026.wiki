@@ -12,6 +12,8 @@ Now enough of my (over) sharing, here are a couple of links that you should watc
 6. [Bioinformatics Crash Course](https://www.bioinformaticscrashcourse.com/2_LinuxTerminal.html)
 7. [The Unix workbench](https://seankross.com/the-unix-workbench/)
 
+...
+
 (Bioinformatics may be a lot, but we are lucky to be in a field in which knowledge is abundant and free. Spend half an hour searching, you will find more than you ever need. Be proactive, the world is your oyster!)
 
 ## Conda/Mamba, Pip, Bioconda, Conda-forge, Miniforge
