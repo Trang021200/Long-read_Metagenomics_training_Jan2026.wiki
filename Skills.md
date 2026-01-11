@@ -56,7 +56,7 @@ mamba config --add channels bioconda
 mamba config --set channel_priority strict
 
 #The order matters, be careful with which command is run first
-
+```
 
 ## Different file formats in bioinformatics 
 This workshop is not "Introduction to Bioinformatics," so please go to [this page](https://rnnh.github.io/bioinfo-notebook/docs/file_formats.html#sequence-formats) and read about different file formats in bioinformatics. Also, Google is still free. 
