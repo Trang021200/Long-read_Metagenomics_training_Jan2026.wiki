@@ -1,1 +1,1 @@
-[Home](https://github.com/Trang021200/Long-read_Metagenomics_training_Jan2026/wiki)
+* [Home](https://github.com/Trang021200/Long-read_Metagenomics_training_Jan2026/wiki)
