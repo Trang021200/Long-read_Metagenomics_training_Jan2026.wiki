@@ -20,7 +20,7 @@ Now enough of my (over) sharing, here are a couple of links that you should watc
 
 ### Conda/Mamba 
 * A package manager which installs software (think of your favorite instant noodle pack, all in one)
-* An environment manager that creates isolated software folders: conda/mamba not only installs software, but it can also install it in an isolated environment, so the dependencies do not conflict.
+* An environment manager that creates isolated software folders: conda/mamba not only installs software, but it can also install the software in an isolated environment, so the dependencies do not conflict.
 
 ```bash
 #install software
