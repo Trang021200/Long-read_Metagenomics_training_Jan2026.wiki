@@ -1,0 +1,4 @@
+## Hardware and OS
+([Copied from Ryan Wick's Perfect-bacterial-genome-tutorial]https://github.com/rrwick/Perfect-bacterial-genome-tutorial/wiki/Requirements)
+
+"Regarding CPU type and OS, an x86 Linux machine will probably be easiest for software installation (generally true in bioinformatics). An older x86 Mac is also a good option. The tutorial is possible on newer Apple-silicon Macs, but some pieces of software will take troubleshooting to install – hopefully this will get easier as tools are updated with better Apple silicon support. I haven't tried this tutorial on Windows, but I presume that it would work via the [Windows Subsystem for Linux (WSL)](https://en.wikipedia.org/wiki/Windows_Subsystem_for_Linux)."
