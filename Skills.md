@@ -8,7 +8,7 @@ Now enough of my (over) sharing, here are a couple of links that you should watc
 2. [Files and Directories](https://www.youtube.com/watch?v=qrkvcX4HmYo)
 3. [Creating and Deleting](https://www.youtube.com/watch?v=FmXtSATyuII)
 4. [Pipes and Filters](https://www.youtube.com/watch?v=5crQ2hMCgcs)
-5. [awk](https://www.geeksforgeeks.org/linux-unix/awk-command-unixlinux-examples/) - [employee.txt](employee.txt) example file in the tutorial
+5. [awk](https://www.geeksforgeeks.org/linux-unix/awk-command-unixlinux-examples/) - [employee.txt](https://github.com/Trang021200/Long-read_Metagenomics_training_Jan2026/blob/main/employee.txt) example file in the tutorial
 
 Additional materials:
 
