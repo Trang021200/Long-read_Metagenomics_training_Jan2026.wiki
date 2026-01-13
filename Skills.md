@@ -8,7 +8,8 @@ Now enough of my (over) sharing, here are a couple of links that you should watc
 2. [Files and Directories](https://www.youtube.com/watch?v=qrkvcX4HmYo)
 3. [Creating and Deleting](https://www.youtube.com/watch?v=FmXtSATyuII)
 4. [Pipes and Filters](https://www.youtube.com/watch?v=5crQ2hMCgcs)
-5. [awk](https://www.geeksforgeeks.org/linux-unix/awk-command-unixlinux-examples/) - [employee.txt] example file in the tutorial
+5. [awk](https://www.geeksforgeeks.org/linux-unix/awk-command-unixlinux-examples/) - [employee.txt](employee.txt) example file in the tutorial
+
 Additional materials:
 
 5. [Crazyhottommy](https://github.com/crazyhottommy/getting-started-with-genomics-tools-and-resources?tab=readme-ov-file#linux-commands): if you do not know this man, I do not care who you call yourself or what your job title is... you are not a bioinformatician at heart (not to me). Whenever you have time, dive into this repository because this could teach you more than any school could.
