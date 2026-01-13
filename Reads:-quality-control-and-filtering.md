@@ -22,6 +22,15 @@ mamba install -c conda-forge -c bioconda flye=2.9.6
 mamba install -c conda-forge -c nanoporetech -c bioconda medaka=2.2.0
 ```
 
+## Removal of the human genome
+
+Human reads are a key contaminant in microbial metagenomics; therefore, they need to be removed before we proceed with any downstream analysis. Each sample will be aligned to the complete [human genome GRCh38.p14](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000001405.40/). Alignments (mapped regions) that are flagged as primary alignments (ones with the best-scoring alignment chain) will be removed from the reads.
+
+```bash
+#Download the human genome GRCh38.p14
+datasets download genome accession GCF_000001405.40 --include genome
+
+
 ## Reads QC 
 
 Quality control of long-read sequences is conducted using [NanoPlot](https://github.com/wdecoster/NanoPlot)
@@ -31,11 +40,6 @@ Quality control of long-read sequences is conducted using [NanoPlot](https://git
 
 NanoPlot --fastq {path/to/sample.fastq} --outdir {path/to/sample/nanoplot/outdir} --prefix {prefix.outfiles} --tsv_stats --no_statics --minqual 10 --threads {threads}
 ```
-
-Inspect the report.html file for 
-
-
-
 
 
 
