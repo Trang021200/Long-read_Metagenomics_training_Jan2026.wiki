@@ -30,6 +30,22 @@ Human reads are a key contaminant in microbial metagenomics; therefore, they nee
 #Download the human genome GRCh38.p14
 datasets download genome accession GCF_000001405.40 --include genome
 
+minimap2 -x map-ont -t {threads} -a {HumanGenome.fa} {Sample.RawReads.fastq} > {Sample.human.alignment.sam}
+```
+
+Now you have the alignment in `.sam` format. Let's inspect the alignment's statistics...
+
+```bash
+samtools stats {Sample.human.alignment.sam} > {Sample.human.alignment.stats}
+```
+
+...And remove the aligned reads 
+
+```bash
+samtools fastq --threads {threads} -T '*' -n -f4 Sample.human.alignment.sam > {Reads.WoH.fastq}
+```
+
+Voila! Now we have human-free reads.
 
 ## Reads QC 
 
