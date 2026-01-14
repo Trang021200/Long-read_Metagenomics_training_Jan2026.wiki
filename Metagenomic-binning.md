@@ -1,0 +1,96 @@
+## Software installation
+
+We will create a conda environment `Metagenomic_binning` for the installation of three binning tools (1) MetaDecoder, (2) SemiBin2, and (3) Vamb.
+
+```bash
+#Create the environment
+mamba create -n Metagenomic_binning python=3.12
+
+#Activate the environment
+mamba activate Metagenomic_binning
+
+#For quality control, install NanoPlot v1.46.2
+mamba install -c conda-forge -c bioconda metadecoder
+
+#For the removal of the human genome, install ncbi-datasets-cli, minimap2 v2.30-r1287, and samtools v1.23
+mamba install -c conda-forge -c bioconda ncbi-datasets-cli
+mamba install -c conda-forge -c bioconda minimap2=2.30
+mamba install -c conda-forge -c bioconda samtools=1.23
+
+#For the assembly of the reads and assembly polishing, install flye v2.9.6 and medaka v2.2.0
+mamba install -c conda-forge -c bioconda flye=2.9.6
+mamba install -c conda-forge -c nanoporetech -c bioconda medaka
+
+#For assembly quality control, install quast v5.3.0
+mamba install -c conda-forge -c bioconda quast=5.3.0
+```
+
+## Removal of the human genome
+
+Human reads are a key contaminant in microbial metagenomics; therefore, they need to be removed before we proceed with any downstream analysis. Each sample will be aligned to the complete [human genome GRCh38.p14](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000001405.40/). Alignments (mapped regions) that are flagged as primary alignments (ones with the best-scoring alignment chain) will be removed from the reads.
+
+```bash
+#Download the human genome GRCh38.p14
+datasets download genome accession GCF_000001405.40 --include genome
+
+minimap2 -x map-ont -t {threads} -a {HumanGenome.fa} {Sample.RawReads.fastq} > {Sample.human.alignment.sam}
+```
+
+Now you have the alignment in `.sam` format. Let's inspect the alignment's statistics...
+
+```bash
+samtools stats {Sample.human.alignment.sam} > {Sample.human.alignment.stats}
+```
+
+...And remove the aligned reads 
+
+```bash
+samtools fastq --threads {threads} -T '*' -n -f4 Sample.human.alignment.sam > {Reads.WoH.fastq}
+```
+
+Voila! Now we have human-free reads.
+
+## Reads QC 
+
+Quality control of long-read sequences is conducted using [NanoPlot](https://github.com/wdecoster/NanoPlot)
+
+```bash 
+#Run NanoPlot -h for a list of parameters
+
+NanoPlot --fastq {path/to/Reads.WoH.fastq} --outdir {path/to/sample/nanoplot/outdir} --prefix {prefix.outfiles} --tsv_stats --no_statics --minqual 10 --threads {threads}
+```
+
+## Assembly 
+
+Reads will be assembled using flye in `--meta` mode
+
+```bash
+flye --nano-hq {path/to/Reads.WoH.fastq} --out-dir {path/to/assembly/outdir} --meta --threads {threads} -i 2
+``` 
+
+As the reads were basecalled using the [sup](https://software-docs.nanoporetech.com/dorado/latest/models/list/) model, we will do only one round of polishing using medaka 
+
+```bash
+medaka_consensus -i {path/to/Reads.WoH.fastq} -d {path/to/Flye.assembly} -o {medaka.output} -m r1041_e82_400bps_sup_v5.2.0 -t 12
+
+#If you are unsure of the basecalling model, run the following command to retrieve the model's name
+medaka tools resolve_model --auto-model consensus {path/to/basecalling.bam}
+```
+
+Once the polished assembly is finished, we will inspect its statistics, including number of contigs, N50, genome size, etc.
+
+```bash
+quast {folder/to/assemblies} --output-dir {path/to/outdir} --threads {threads} 
+```
+
+In principle, we need to remove "bad" contigs, which are believed to interfere with the analysis. However, there has been no consensus on what a "bad" contig is. It is truly up to you, your research question, and your analysis style. For this workshop, we will discard contigs that are shorter than 1000 bases.
+
+```bash
+mamba install -c conda-forge -c bioconda seqkit
+
+seqkit seq -m 1000 {polish.fasta} > {filtered.fasta}
+```
+
+Now we have a polished and filtered assembly file for subsequent analyses. Next step: Binning.
+
+
