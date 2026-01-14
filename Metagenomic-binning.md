@@ -127,7 +127,7 @@ Split_bins2fasta.py --assembly {filtered.polished.assembly} --map {MAGScoT.conti
 
 ## Bins evaluation
 
-Bins quality is assessed using Genomic Standard Consortium guideline. In brief, the bins will fall into one the four categories:
+Bins quality is assessed using [Genomic Standard Consortium guideline](https://www.nature.com/articles/nbt.3893). In brief, the bins will fall into one the four categories:
 
 1. High-quality bins: Completeness >95%, Contamination <5%, presence of the 23S, 16S, and 5S rRNA genes and at least 18 distinct tRNAs.
 2. Near-complete bins: Completeness >95%, Contamination <5%
