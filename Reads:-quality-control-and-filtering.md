@@ -93,4 +93,7 @@ seqkit seq -m 1000 {polish.fasta} > {filtered.fasta}
 
 Now we have a polished and filtered assembly file for subsequent analyses. Next step: Binning.
 
+## Literature review 
+Trigodet, F., Sachdeva, R., Banfield, J.F. et al. [Troubleshooting common errors in assemblies of long-read metagenomes](https://www.nature.com/articles/s41587-025-02971-8). Nat Biotechnol (2026). https://doi.org/10.1038/s41587-025-02971-8
+
 
