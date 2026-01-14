@@ -2,6 +2,8 @@
 
 We will create a conda environment `Metagenomic_reads_processing` for (1) reads quality control, (2) removal of the human genome, and (3) assembly. For the sake of consistency and reproducibility, we will use a specific version for every tool. Please feel free to install the most recent version if you'd like to implement this workflow for your data.
 
+Please go to [Hardware and Software setup](https://github.com/Trang021200/Long-read_Metagenomics_training_Jan2026/wiki/Hardware-and-Software-setup#software) section for the list of software used.
+
 ```bash
 #Create the environment
 mamba create -n Metagenomic_reads_processing python=3.11
