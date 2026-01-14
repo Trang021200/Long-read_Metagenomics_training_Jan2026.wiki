@@ -158,7 +158,7 @@ for file in bins/MAGScoT_cleanbin_0000*.fasta; do echo $file; base=$(basename $f
 for file in bins/MAGScoT_cleanbin_0000*.fasta; do base=$(basename $file .fasta); tRNAscan-SE -B -o tRNA/${base}_tRNA.tsv --threads 10 $file; done
 ```
 
-Now it is your turn to categorize the MAGScoT's clean bins to one of the above-mentioned category.
+Now it is your turn to categorize the MAGScoT's clean bins to one of the above-mentioned categories.
 
 
 
