@@ -19,7 +19,7 @@ mamba install -c conda-forge -c bioconda samtools=1.23
 
 #For the assembly of the reads and assembly polishing, install flye v2.9.6 and medaka v2.2.0
 mamba install -c conda-forge -c bioconda flye=2.9.6
-mamba install -c conda-forge -c nanoporetech -c bioconda medaka=2.2.0
+mamba install -c conda-forge -c nanoporetech -c bioconda medaka
 
 #For assembly quality control, install quast v5.3.0
 mamba install -c conda-forge -c bioconda quast=5.3.0
