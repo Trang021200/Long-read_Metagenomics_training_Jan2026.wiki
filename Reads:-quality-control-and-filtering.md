@@ -4,7 +4,7 @@ We will create a conda environment `Metagenomic_reads_processing` for (1) reads 
 
 ```bash
 #Create the environment
-mamba create -n Metagenomic_reads_processing python=3.12.11
+mamba create -n Metagenomic_reads_processing python=3.11
 
 #Activate the environment
 mamba activate Metagenomic_reads_processing
