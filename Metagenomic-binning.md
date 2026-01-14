@@ -2,6 +2,8 @@
 
 We will create a conda environment `Metagenomic_binning` for the installation of three binning tools (1) MetaDecoder, (2) SemiBin2, (3) Vamb, (4) MAGScoT
 
+Please go to [Hardware and Software setup](https://github.com/Trang021200/Long-read_Metagenomics_training_Jan2026/wiki/Hardware-and-Software-setup#software) section for the list of software used.
+
 ```bash
 #Create the environment
 mamba create -n Metagenomic_binning python=3.12
@@ -160,6 +162,8 @@ for file in bins/MAGScoT_cleanbin_0000*.fasta; do base=$(basename $file .fasta);
 
 Now it is your turn to categorize the MAGScoT's clean bins to one of the above-mentioned categories.
 
+## Literature review 
+Han, H., Wang, Z. & Zhu, S. [Benchmarking metagenomic binning tools on real datasets across sequencing platforms and binning modes](https://www.nature.com/articles/s41467-025-57957-6#Sec18). Nat Commun 16, 2865 (2025). https://doi.org/10.1038/s41467-025-57957-6
 
 
 
