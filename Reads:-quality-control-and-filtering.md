@@ -57,7 +57,7 @@ Quality control of long-read sequences is conducted using [NanoPlot](https://git
 ```bash 
 #Run NanoPlot -h for a list of parameters
 
-NanoPlot --fastq {path/to/Reads.WoH.fastq} --outdir {path/to/sample/nanoplot/outdir} --prefix {prefix.outfiles} --tsv_stats --no_statics --minqual 10 --threads {threads}
+NanoPlot --fastq {path/to/Reads.WoH.fastq} --outdir {path/to/sample/nanoplot/outdir} --prefix {prefix.outfiles} --tsv_stats --no_static --minqual 10 --threads {threads}
 ```
 
 ## Assembly 
