@@ -20,6 +20,9 @@ mamba install -c conda-forge -c bioconda samtools=1.23
 #For the assembly of the reads and assembly polishing, install flye v2.9.6 and medaka v2.2.0
 mamba install -c conda-forge -c bioconda flye=2.9.6
 mamba install -c conda-forge -c nanoporetech -c bioconda medaka=2.2.0
+
+#For assembly quality control, install quast v5.3.0
+mamba install -c conda-forge -c bioconda quast=5.3.0
 ```
 
 ## Removal of the human genome
@@ -54,10 +57,40 @@ Quality control of long-read sequences is conducted using [NanoPlot](https://git
 ```bash 
 #Run NanoPlot -h for a list of parameters
 
-NanoPlot --fastq {path/to/sample.fastq} --outdir {path/to/sample/nanoplot/outdir} --prefix {prefix.outfiles} --tsv_stats --no_statics --minqual 10 --threads {threads}
+NanoPlot --fastq {path/to/Reads.WoH.fastq} --outdir {path/to/sample/nanoplot/outdir} --prefix {prefix.outfiles} --tsv_stats --no_statics --minqual 10 --threads {threads}
 ```
 
+## Assembly 
 
+Reads will be assembled using flye in `--meta` mode
 
+```bash
+flye --nano-hq {path/to/Reads.WoH.fastq} --out-dir {path/to/assembly/outdir} --meta --threads {threads} -i 2
+``` 
+
+As the reads were basecalled using the [sup](https://software-docs.nanoporetech.com/dorado/latest/models/list/) model, we will do only one round of polishing using medaka 
+
+```bash
+medaka_consensus -i {path/to/Reads.WoH.fastq} -d {path/to/Flye.assembly} -o {medaka.output} -m r1041_e82_400bps_sup_v5.2.0 -t 12
+
+#If you are unsure of the basecalling model, run the following command to retrieve the model's name
+medaka tools resolve_model --auto-model consensus {path/to/basecalling.bam}
+```
+
+Once the polished assembly is finished, we will inspect its statistics, including number of contigs, N50, genome size, etc.
+
+```bash
+quast {folder/to/assemblies} --output-dir {path/to/outdir} --threads {threads} 
+```
+
+In principle, we need to remove "bad" contigs, which are believed to interfere with the analysis. However, there has been no consensus on what a "bad" contig is. It is truly up to you, your research question, and your analysis style. For this workshop, we will discard contigs that are shorter than 1000 bases.
+
+```bash
+mamba install -c conda-forge -c bioconda seqkit
+
+seqkit seq -m 1000 {polish.fasta} > {filtered.fasta}
+```
+
+Now we have a polished and filtered assembly file for subsequent analyses. Next step: Binning.
 
 
