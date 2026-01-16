@@ -110,7 +110,7 @@ chmod -R 777 {Vamb_contigs_to_bin.tsv}
 
 awk '{print $2"\t"$1"\tMetadecoder"}'  {Metadecoder_contigs_to_bin.tsv} > Sample.contigs_to_bin.tsv
 awk '{print $2"\t"$1"\tSemiBin2"}'  {SemiBin2_contigs_to_bin.tsv} >> Sample.contigs_to_bin.tsv
-awk '{print $2"\t"$1"\tVamb"}'  {Vamb_contigs_to_bin.tsv} > Sample.contigs_to_bin.tsv
+awk '{print $2"\t"$1"\tVamb"}'  {Vamb_contigs_to_bin.tsv} >> Sample.contigs_to_bin.tsv
 ```
 
 ### Run MAGScoT
