@@ -8,3 +8,4 @@
 * Steps
   * [[Reads: quality control and filtering]]
   * [[Metagenomic binning]]
+  * [[Taxonomic classification and species profiling]]
