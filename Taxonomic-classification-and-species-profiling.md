@@ -10,7 +10,8 @@ We will create an environment for Kraken2. As Kraken2 examines the k-mers within
 
 ```bash
 #Short syntax for creating an environment and downloading software in that environment 
-mamba create -n Kraken2 -c conda-forge -c bioconda kraken2
+mamba create -n Kraken2 -c conda-forge -c bioconda kraken2 
+pip install kraken-biom
 
 #If you want to download the index yourself, or a different database 
 #wget https://genome-idx.s3.amazonaws.com/kraken/k2_standard_16_GB_20251015.tar.gz 
@@ -18,7 +19,20 @@ mamba create -n Kraken2 -c conda-forge -c bioconda kraken2
 
 #Run the software
 kraken2 --db /home/trangntq/data/Kraken_sd_16gb {path.to.fasta} --output {path.to.output.file.txt} --report {path.to.output.report.txt} --threads 12
+
+#Convert kraken2's report to a BIOM-format table
+kraken-biom 
 ```
+
+## GTDB-Tk 
+We will use GTDB-Tk to taxonomically classify the "clean bins" output from MAGScoT. Since the zipped database is around ~132Gb in size and the unzip process needs to be in the local storage, I already prepared the database in /home/trangntq/GTDB_db. We will use the [classify_wf](https://ecogenomics.github.io/GTDBTk/commands/classify_wf.html) command, which consists of four steps: `ani_screen`, `identify`, `align`, and `classify`. GTDB-Tk allows users to run each step individually or all subsequently in a single command `classify_wf`. GTDB-Tk will load the database to RAM, therefore, multiple users cannot run simultaneously. Moreover, constantly loading and unloading the database to RAM is deemed "unhealthy" (I am not sure of the consequences because I have not tried. If you want to, please discuss with the IT team and other users). That is why I have run the software for you. In the future, please plan the analysis accordingly so you only have to run it one time.
+
+```bash
+#To install the tool, please go to its documentation
+
+gtdbtk classify_wf --genome_dir {all.bins.all.samples.dir} --out_dir {outdir} -x fasta --prefix Metagenomic_workshop_2026 --cpus 10 --force --tmpdir ~/gtdbtk_work
+```
+
 
 
 
