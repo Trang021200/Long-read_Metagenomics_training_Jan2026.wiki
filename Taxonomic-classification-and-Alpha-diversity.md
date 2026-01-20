@@ -26,7 +26,7 @@ pip install kraken-biom
 #cp /home/trangntq/data/Kraken_sd_16gb /dev/shm -r
 #vmtouch /dev/shm/Kraken2_sd_16gb/*.k2d
 
-kraken2 --db /home/trangntq/data/Kraken_sd_16gb {path.to.fasta} --output {path.to.output.file.txt} --report {path.to.output.report.txt} --threads 12 --memory-mapping
+kraken2 --db /home/trangntq/data/Kraken2_sd_16gb {path.to.fasta} --output {path.to.output.file.txt} --report {path.to.output.report.txt} --threads 12 --memory-mapping
 
 #Once you are done, remove Kraken2_sd_16gb from /dev/shm 
 #rm Kraken2_sd_16gb /dev/shm/ -rf
