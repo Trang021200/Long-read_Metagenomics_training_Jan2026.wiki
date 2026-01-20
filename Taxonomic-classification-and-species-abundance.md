@@ -19,9 +19,6 @@ pip install kraken-biom
 
 #Run the software
 kraken2 --db /home/trangntq/data/Kraken_sd_16gb {path.to.fasta} --output {path.to.output.file.txt} --report {path.to.output.report.txt} --threads 12
-
-#Convert kraken2's report to a BIOM-format table
-kraken-biom 
 ```
 
 ## GTDB-Tk 
@@ -32,6 +29,25 @@ We will use GTDB-Tk to taxonomically classify the "clean bins" output from MAGSc
 
 gtdbtk classify_wf --genome_dir {all.bins.all.samples.dir} --out_dir {outdir} -x fasta --prefix Metagenomic_workshop_2026 --cpus 10 --force --tmpdir ~/gtdbtk_work
 ```
+
+## Species abundance 
+There are multiple approaches for measuring species abundance in a metagenomic sample, depending on the methods of sequencing and taxonomic classification. There are [two types of abundance](https://www.cd-genomics.com/resource-absolute-abundance-relative-abundance.html): 
+
+1. Absolute abundance: the actual count of microorganisms
+
+2. Relative abundance: the proportional relationship between different microorganisms within a sample
+
+For example, given a sample of 400000 bacterial cells, there are 100000 being species A, 100000 being species B, and 200000 being species C. The absolute abundance of species A, B, and C is 100000, 100000, and 200000, respectively. The relative abundance of species A, B, and C is 100000/400000 (=25%), 100000/400000 (=25%), and 200000/400000 (=50%), respectively. 
+
+Using cell-count to measure abundance is straightforward. However, sequencing does not give us cell count. Instead, we have counts of reads. Reads are assembled into contigs, which are then separated and clustered into bins (potentially each bin is a species).  Let's say we managed to assemble a single contig that represents the genome A. Intuitively, if species A is more abundant, you would expect more reads coming from that species, giving its contig higher coverage (more reads mapped to the contigs). That is how we are going to quantify the abundance of an ONT metagenomic sample - by mapping the raw reads to the MAGs (or bins) and getting the coverage of each. However, having more reads mapped to the genome does not necessarily mean having higher abundance. Given two species of the same abundance but with significantly different genome sizes (one is half of the other), and the read lengths are similar (equal extraction and sequencing), could you approximate the difference in the number of reads mapped to each genome? 
+
+Fortunately, there are tools that (1) map reads to MAGs, (2) calculate coverage, (3) convert coverage to absolute and relative abundance, with normalization of the genome size. In this workshop, we will use [CoverM](https://github.com/wwood/CoverM).
+
+```bash
+
+#Activate your metagenomic binning environment and install coverM
+mamba install -c conda-forge -c bioconda coverm
+
 
 
 
