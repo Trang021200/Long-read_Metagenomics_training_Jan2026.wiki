@@ -1,3 +1,5 @@
+Author: Nguyen Thi Quynh Trang
+
 ## Software installation
 
 We will create a conda environment `Metagenomic_binning` for the installation of three binning tools (1) MetaDecoder, (2) SemiBin2, (3) Vamb, (4) MAGScoT
