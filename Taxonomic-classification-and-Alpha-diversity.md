@@ -36,7 +36,7 @@ gtdbtk classify_wf --genome_dir {all.bins.all.samples.dir} --out_dir {outdir} -x
 
 _Do the total number of microbes differ between samples?_
 
-Alpha diversity measures the species richness (how many species?) and species abundance (how many of each? do we have many species of nearly equal abundance?) in a single sample. 
+Alpha diversity measures the species richness (how many species?) and species abundance (how many of each? do we have many species of nearly equal abundance?) in a single sample. There are a few [statistical parameters](https://www.cd-genomics.com/microbioseq/the-use-and-types-of-alpha-diversity-metrics-in-microbial-ngs.html) used to indicate alpha diversity. We will discuss Chao1 and the Shannon diversity index in this workshop.
 
 ## Species diversity/abundance 
 There are multiple approaches for measuring species abundance in a metagenomic sample, depending on the methods of sequencing and taxonomic classification. There are [two types of abundance](https://www.cd-genomics.com/resource-absolute-abundance-relative-abundance.html): 
