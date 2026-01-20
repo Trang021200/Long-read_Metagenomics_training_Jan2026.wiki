@@ -20,7 +20,8 @@ Here is the list of command-line tools used in this workshop (to be updated):
 * Bin-refinement: [MAGScoT](https://github.com/ikmb/MAGScoT)
 * Bin-evaluation: [CheckM2](https://github.com/chklovski/CheckM2)
 * Detection of tRNA and rRNA: [pyaragorn](https://github.com/althonos/pyaragorn?tab=readme-ov-file), [barrnap](https://github.com/tseemann/barrnap)
-* Dereplication of MAGs: [dRep](https://github.com/MrOlm/drep)
+* Taxonomic classification: [Kraken2](https://github.com/DerrickWood/kraken2), [GTDB-Tk](https://github.com/Ecogenomics/GTDBTk)
+* MAGs abundance: [CoverM](https://github.com/wwood/CoverM)
 
 Once again, I want to cite the words from [one of my teachers](https://github.com/rrwick):
 
