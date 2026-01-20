@@ -1,3 +1,5 @@
+Author: Nguyen Thi Quynh Trang
+
 ## Software installation
 
 We will create a conda environment `Metagenomic_reads_processing` for (1) reads quality control, (2) removal of the human genome, and (3) assembly. For the sake of consistency and reproducibility, we will use a specific version for every tool. Please feel free to install the most recent version if you'd like to implement this workflow for your data.
