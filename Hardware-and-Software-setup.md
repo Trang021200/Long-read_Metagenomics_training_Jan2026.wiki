@@ -5,7 +5,7 @@
 _Regarding CPU type and OS, an x86 Linux machine will probably be easiest for software installation (generally true in bioinformatics). An older x86 Mac is also a good option. The tutorial is possible on newer Apple-silicon Macs, but some pieces of software will take troubleshooting to install – hopefully this will get easier as tools are updated with better Apple silicon support. I haven't tried this tutorial on Windows, but I presume that it would work via the [Windows Subsystem for Linux (WSL)](https://en.wikipedia.org/wiki/Windows_Subsystem_for_Linux)._
 
 ### Hardware
-For this tutorial to proceed in the given timeframe, it is required to have minimum 10 CPU cores, 18 GB of RAM (Kraken2 is run using the [Standard-16](https://benlangmead.github.io/aws-indexes/k2) index), and 10 GB of storage. If you are practicing at home, please adjust the resources to match the size of your inputs. 
+For this tutorial to proceed in the given timeframe, it is required to have minimum 10 CPU cores, 18 GB of RAM (Kraken2 is run using the [Standard-16](https://benlangmead.github.io/aws-indexes/k2) index), and 30 GB of storage. If you are practicing at home, please adjust the resources to match the size of your inputs. 
 
 ## Software 
 Here is the list of command-line tools used in this workshop (to be updated):
