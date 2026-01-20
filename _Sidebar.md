@@ -9,3 +9,4 @@
   * [[Reads: quality control and filtering]]
   * [[Metagenomic binning]]
   * [[Taxonomic classification and Alpha diversity]]
+  * [[AMR genes and Plasmid replicon screening]]
