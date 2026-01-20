@@ -48,6 +48,13 @@ Fortunately, there are tools that (1) map reads to MAGs, (2) calculate coverage,
 #Activate your metagenomic binning environment and install coverM
 mamba install -c conda-forge -c bioconda coverm
 
+#Run the software 
+coverm genome --single {Human.removed.reads} --genome-fasta-directory {dir.to.MAGScoT.clean.bins} --genome-fasta-extension fasta --mapper minimap2-ont -m mean relative_abundance -o {output.file} -t {threads}
+```
+
+In the output file, you will see two columns: (1) Mean abundance - genome-size normalized abundance, and (2) [Relative abundance](https://academic.oup.com/bioinformatics/article/41/4/btaf147/8107763?login=false#E1) for each bin. We will use both the mean and relative abundance for further statistical analysis. 
+
+Now, if you link the taxonomic classification with the abundance, you have species abundance using MAGs. 
 
 
 
