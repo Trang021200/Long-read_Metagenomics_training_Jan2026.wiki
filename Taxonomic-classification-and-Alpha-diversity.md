@@ -4,6 +4,8 @@ To obtain quantitative, genome-resolved species identification, metagenome-assem
 
 In this framework, Kraken2 was used to characterize species presence and overall taxonomic diversity, while GTDB-Tk–classified MAGs were used for quantitative, genome-resolved species identification and abundance estimation.
 
+# Taxonomic Classification
+
 ## Kraken2 
 
 We will create an environment for Kraken2. As Kraken2 examines the k-mers within a query sequence by mapping them against a certain database, we need to (1) install the software and (2) download/build the database. In this workshop, we will use the [pre-indexed Standard-16 database](https://benlangmead.github.io/aws-indexes/k2) (thanks to the authors of Kraken2). I already downloaded the database - the path is `/home/trangntq/data/Kraken2_sd_16gb` 
@@ -30,7 +32,13 @@ We will use GTDB-Tk to taxonomically classify the "clean bins" output from MAGSc
 gtdbtk classify_wf --genome_dir {all.bins.all.samples.dir} --out_dir {outdir} -x fasta --prefix Metagenomic_workshop_2026 --cpus 10 --force --tmpdir ~/gtdbtk_work
 ```
 
-## Species abundance 
+# Alpha Diversity
+
+_Do the total number of microbes differ between samples?_
+
+Alpha diversity measures the species richness (how many species?) and species abundance (how many of each? do we have many species of nearly equal abundance?) in a single sample. 
+
+## Species diversity/abundance 
 There are multiple approaches for measuring species abundance in a metagenomic sample, depending on the methods of sequencing and taxonomic classification. There are [two types of abundance](https://www.cd-genomics.com/resource-absolute-abundance-relative-abundance.html): 
 
 1. Absolute abundance: the actual count of microorganisms
@@ -56,10 +64,9 @@ In the output file, you will see two columns: (1) Mean abundance - genome-size n
 
 Now, if you link the taxonomic classification with the abundance, you have species abundance using MAGs. 
 
+## Species richness 
 
-
-
-
+Species richness deals with the question "How many different species are present in a microbial ecosystem?". Since MAGs are high-quality, contig-clustered genomes, we cannot resolve underrepresented species or incomplete genomes. For that reason, you could use both the MAGs and outputs of Kraken2 to calculate species richness.
 
 
 
