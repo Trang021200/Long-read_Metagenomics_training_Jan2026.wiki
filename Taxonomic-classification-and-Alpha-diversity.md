@@ -22,7 +22,14 @@ pip install kraken-biom
 #tar -xvzf k2_standard_16_GB_20251015.tar.gz
 
 #Run the software
-kraken2 --db /home/trangntq/data/Kraken_sd_16gb {path.to.fasta} --output {path.to.output.file.txt} --report {path.to.output.report.txt} --threads 12
+#Preload the database
+#cp /home/trangntq/data/Kraken_sd_16gb /dev/shm -r
+#vmtouch /dev/shm/Kraken2_sd_16gb/*.k2d
+
+kraken2 --db /home/trangntq/data/Kraken_sd_16gb {path.to.fasta} --output {path.to.output.file.txt} --report {path.to.output.report.txt} --threads 12 --memory-mapping
+
+#Once you are done, remove Kraken2_sd_16gb from /dev/shm 
+#rm Kraken2_sd_16gb /dev/shm/ -rf
 ```
 
 ## GTDB-Tk 
