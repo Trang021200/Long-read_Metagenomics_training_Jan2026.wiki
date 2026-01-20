@@ -155,7 +155,7 @@ Then we run the tools, one by one:
 #CheckM
 CHECKM2DB=${your/checkm2/directory}
 CHECKM2DB=/home/trangntq/databases/CheckM2_database
-checkm2 predict --threads 10 --input {bin.folder.containing.fastas} --output-directory {output.folder} -x fasta --database_path 
+checkm2 predict --threads 10 --input {bin.folder.containing.fastas} --output-directory {output.folder} -x fasta --database_path $CHECKM2DB
 
 #rRNA
 for file in bins/MAGScoT_cleanbin_0000*.fasta; do echo $file; base=$(basename $file .fasta); barrnap $file --threads 10 > rRNA/${base}.barrnap.gff3; done
